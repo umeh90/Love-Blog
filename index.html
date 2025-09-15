@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>love blog</title>
+
+	<style>
+		*{
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+
+		}
+		body{
+			background-color: mistyrose;
+			font-family: Open Sans, sans-serif ;
+			font-size: 16px;
+
+
+		}
+				
+	
+		.container{
+		
+			display: flex;
+			flex-direction: row;
+			justify-content: center;
+			width: 100%;
+			height: 500px;
+			position: relative;
+		}
+	.image-part{
+		width: 60%;
+		height: 100%;
+		overflow: hidden;
+	}
+	.image-part img{
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.color{
+		width: 40%;
+		height: 100%;
+		background-color: saddlebrown;
+	}
+	.overlay{
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		background-color: white;
+		color: black;
+		z-index: 1;
+		padding: 10px;
+		
+	}
+	ul{
+			list-style-type: none;
+			margin: 0;
+			padding: 0;
+			overflow: hidden;
+			background-color: white;
+		}
+		li{
+			float: left;
+		}
+		li a{
+			display: block;
+			color: saddlebrown;
+			text-align: center;
+			padding: 16px;
+			text-decoration: none;
+
+		}
+		
+		
+		li a:hover{
+			color: gold;
+		}
+		li a:active{
+			color: green;
+		}
+		.logo-text{
+			display: flex;
+			flex-direction: row;
+			margin: 20px 0;
+
+		}
+		.image{
+			width: 90px;
+			height: 60px;
+			object-fit: cover;
+		}
+		.text{
+			color: saddlebrown;
+			font-size: 30px;
+			padding: 10px;
+			font-family: curlz, fantasy;
+		}
+		.content{
+			display: grid;
+			max-width: 100%;
+			margin: 0 auto;
+			grid-template-columns:repeat(7, 1fr) ;
+			grid-auto-rows: minmax(200px, auto);
+			margin-top: 20px;
+			grid-gap: 10px;
+		}
+		.one{
+			background-color: white;
+			grid-column: 1/4;
+		}
+		.two{
+			background-color: white;
+			grid-column: 4/6;
+		}
+		.three{
+			background-color: white;
+			grid-column: 6/8;
+			grid-row: 1/2;
+		}
+		.four{
+			background-color: white;
+			grid-column: 1/4;
+		}
+		.five{
+			background-color: white;
+			grid-column: 4/6;
+		}
+		.six{
+			background-color: white;
+			grid-column: 1/6;
+		}
+
+		.eight{
+			grid-column: 6/8;
+			background-color: white;
+			grid-row: 2/4;
+		}
+		.search-bar{
+			width: 300px;
+			margin: 20px 0 20px 0;
+			padding: 2px;
+			background-color: white;
+			border: 1px solid black;
+			border-radius: 50px;
+
+		}
+		.search-bar form{
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+		.heads{
+			font-size: 25px;
+		}
+		.pics{
+			width: 300px;
+			height: 50px;
+		}
+		.search-bar input[type="text"]{
+			width: 80%;
+			padding: 10px;
+			font-size: 16px;
+			border: none;
+			box-shadow: none;
+			outline: none;
+			border-radius: 50px;
+
+		}
+		.search-bar button[type="submit"]{
+			background-color: white;
+			cursor: pointer;
+			width: 20%;
+			padding: 2px;
+			border: none;
+			box-shadow: none;
+			outline: none;
+			border-radius: 50px;
+			
+		}
+		.writing{
+			color: black; 
+			font-size: 20px;
+			 font-weight: bold; 
+			 font-style: italic; 
+			 text-transform: uppercase; 
+			 font-family: Open Sans, sans-serif ;
+
+		}
+		h{
+			color: black;
+			font-size: 35px;
+			font-family: Open Sans, sans-serif ;
+			font-weight: bold;
+			margin-bottom: 20px;
+			padding: 10px;
+		}
+		p{
+			color: black;
+			font-size: 20px;
+			font-family: Open Sans, sans-serif ;
+			padding: 10px;
+		}
+		#imaging1{
+			width: 80%;
+			height: 300px; 
+			padding: 30px;
+		}
+		a{
+			color: black;
+			text-decoration: none;
+			font-size: 20px;
+		}
+		.comment-form{
+			background-color: #f7f7f7;
+			padding: 20px;
+			border: 1px solid #ddd;
+
+		}
+		.me-container{
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+		.left-line, .right-line{
+			width: 20%;
+			border: none;
+			border-top: 2px solid #000;
+			margin: 0 10px;
+
+		}
+		.me-text{
+			font-size: 20px;
+			font-weight: bold;
+			margin: 0 10px;
+			font-family: Open Sans, sans-serif ;
+		}
+		.imagery{
+			display: flex;
+			flex-direction: row;
+			justify-content: space-between;
+			align-items: center;
+			margin-top: 60px;
+			width: 70%;
+			padding: 50px;
+		
+		}
+				.footer{
+			background-color: #333;
+			grid-column: 1/8;
+			color: white;
+			padding: 10px;
+			display: flex;
+
+
+		}
+		.footer div{
+			text-align: center;
+		}
+		.footer div h2{
+			color: white;
+			font-family: Open Sans, sans-serif ;
+			font-weight: 300;
+			margin-bottom: 20px;
+			letter-spacing: 1px;
+
+		}
+		.footer div p{
+			color: white;
+			font-family: Open Sans, sans-serif ;
+			font-size: 20px;
+		}
+		.col-1 a{
+			color: white;
+			display: block;
+			margin-bottom: 10px;
+		}
+		.col-1 a:hover{
+			color: gold;
+		}
+		.col-2{
+			flex-grow: 2;
+		}
+		.footer div form input{
+			width: 350px;
+			height: 45px;
+			border-radius: 4px;
+			text-align: center;
+			margin-top: 20px;
+			margin-bottom: 50px;
+			outline: none;
+			border: none;
+		}
+		.footer div button{
+			background: transparent;
+			border: 2px solid #fff;
+			color: white;
+			padding: 10px;
+			border-radius: 30px;
+			font-size: 15px;
+			cursor: pointer;
+		}
+		.footer div button:hover{
+			color: gold;
+		}
+				.imaging{
+			display: flex;
+			flex-direction: row;
+			justify-content: space-between;
+			align-items: center;
+			width: 70%;
+			padding-right: 40px;
+			padding-left: 40px;
+	
+		
+		}
+		@media screen and (max-width:768px){
+			.logo-text{
+			flex-direction: column;
+			margin: 0 0;
+
+		}
+		.image{
+			width: 70px;
+			height: 50px;
+			margin: 5px auto;
+
+		}
+		.text{
+			color: saddlebrown;
+			font-size: 20px;
+			padding: 7px;
+			text-align: center;
+		}
+
+		li a{
+			
+			padding: 10px;
+			font-size: 1rem;
+	   }
+	   .container{
+	   	height: 300px;
+		}
+		.pics{
+			width: 200px;
+			height: 35px;
+		}
+		.overlay{
+			padding: 6px;
+		}
+	
+		.writing{
+			font-size: 12px;
+		}
+		.content{
+			grid-template-columns: repeat(2, 1fr);
+			grid-auto-rows: minmax(150px,auto);
+		}
+		
+		.content > div{
+			grid-column: auto/auto;
+			grid-row: auto/auto;
+		}
+		body,p,h,h1,h2,h3,h4,h5,h6,a,li a{
+			font-size: 90%;
+			line-height: 1.4;
+		}
+		.heads{
+			font-size: 90%;
+			}
+		.me-text{
+			font-size: 90%;
+		}
+		.content img{
+			width: 100%;
+			height: 200px;
+			object-fit: cover;
+			display: block;
+		}
+		#imaging1{
+			width: 90%; 
+			height: 200px; 
+			padding: 10px;
+		}
+		.imagery{
+			padding: 0;
+			margin-top: 10px;
+			justify-content: space-around;
+			width: 100%;
+
+		}
+		.six{
+			grid-column: 1/3 !important;
+		}
+		.comment-form{
+			width: 100%;
+			box-sizing: border-box;
+		}
+		.comment-form input, .comment-form textarea{
+			width: 100%;
+			box-sizing: border-box;
+			margin-bottom: 10px;
+		}
+		.footer{
+			flex-direction: column;
+			text-align: center;
+			grid-column: 1/3 !important;
+			gap: 20px;
+		}
+		.footer div{
+			width: 100%;
+		}
+		.footer h3,
+		.footer a,
+		.footer p,
+		.footer li{
+			font-size: 90%;
+			line-height: 1.4;
+		}
+		.footer .col-3 p{
+			font-size: 95%;
+		} 
+		.footer .col-1 p {
+			font-size: 95%;
+		}
+		.footer .col-2 form input{
+			width: 300px;
+			height: 35px;
+		}
+		 .footer .col-2 form button{
+		 	height: 30px;
+		 	padding: 5px;
+		 	font-size: 95%;
+
+		 }
+
+
+
+	}
+	@media screen and (max-width:375px){
+		.text{
+			font-size: 15px;
+		}
+
+		li a{
+			
+			padding: 7px;
+			font-size: 0.7rem;
+	   }
+	   .container{
+	   	height: 200px;
+		}
+		.pics{
+			width: 150px;
+			height: 30px;
+		}
+		.overlay{
+			padding: 2px;
+		}
+	
+		.writing{
+			font-size: 7px;
+		}
+		.search-bar{
+			width: 220px;
+			padding: 1px;
+		}
+		.search-bar input[type="text"]{
+			padding: 6px;
+			font-size: 0.8rem;
+			}
+			.search-bar button[type='submit'] img{
+				width: 20px;
+				height: 20px;
+			}
+		.content{
+			grid-template-columns: 1fr;
+		}
+		.content > div{
+			grid-column: auto !important;
+			grid-row: auto !important;
+		}
+
+		}
+</style>
+		
+		
+			
+</head>
+<body>
+	<section id="home">
+	<header><div class="logo-text"> <img src="images/des23.webp" alt="logo" class="image"> <span class="text"> LOVE DIARIES: WHAT IS LOVE, REALLY?</span> </div> 
+		<ul>
+		<li><a href="#home">Home</a></li>
+		<li><a href="#diaryentries">Diary Entries</a></li>
+		<li><a href="#connect">Connect</a></li>
+		
+		
+	</ul>
+	<div class="search-bar"><form> <input type="text" placeholder="Search..." ><button type="submit"><img src="images/search.jpg" alt="search" width="30px" height="30px"></button> </form> </div>
+
+	</header>
+	<div class="container"> <div class="image-part"> <img src="images/des22.jpg" alt="love"></div> <div class="color"></div> <div class="overlay"> <img src="images/des33.jpg" alt="pen logo" class="pics"> <p class="writing"> Pen in the hand, <br>heart on the sleeve, <br> i welcome you to my world of words, <br>where love is the guiding light </p> </div> </div>
+</section>
+<section id="diaryentries">
+	<div class="content">
+		<div class="one"> <article> <img src="images/des28.webp" alt="love image" width="100%" height="300px"> <h>The Power of Love</h><p>
+Love is a profound and mysterious force that has captivated human imagination for centuries. It's a feeling that can evoke powerful emotions, inspire great acts of kindness, and bring people together in ways that transcend borders, cultures, and languages. <br>
+In this article, we'll delve into the complexities of love, exploring what it means, its many forms, and its universal power to connect us all. </p>
+<h>What is Love? </h>
+<p>Love is a complex mix of emotions, behaviors, and beliefs associated with strong feelings of affection, protectiveness, warmth, and respect. It can be romantic, platonic, familial, or self-love. At its core, love involves a deep connection and sense of belonging.</p>
+<h>The Complexity of Love</h>
+<p>Love is multifaceted and can be both exhilarating and challenging. It encompasses various emotions, including attachment, care, commitment, and intimacy. Love can also be messy, involving conflicts, compromises, and growth.</p>
+<h> Universal Language  </h>
+		<p>Despite cultural and linguistic differences, love is a universal language that transcends borders and time. It has the power to unite people, foster empathy, and inspire kindness. Love can be expressed in countless ways, from simple gestures to grand acts of devotion.</p>
+
+ </article>
+		</div>
+		<div class="two"><article> <img src="images/des31.jpg" alt="love" width="100%" height="300px"> 
+		<h> Type of Love: </h>
+		<p> <span style="font-weight: bold;">Eros (Romantic Love):</span>
+Eros is passionate, intimate love, characterized by strong feelings of attraction and desire. it deals with Romantic relationships, Intimate partnerships, Dating.
+ </p>
+<p> <span style="font-weight: bold;">Philia (Friendship Love):</span>
+Philia is affectionate, platonic love, characterized by strong bonds of friendship and loyalty.it deals with Close friendships, Buddy relationships, Social connections
+
+</p>
+<p> <span style="font-weight: bold;">Storge (Familial Love): </span>
+Storge is familial love, characterized by strong feelings of affection and loyalty towards family members.it deals with Parent-child relationships, Sibling relationships, Extended family bonds.
+
+</p>
+<p> <span style="font-weight: bold;">Agape (Unconditional Love):</span>
+Agape is unconditional, selfless love, characterized by a deep sense of compassion and kindness towards others. it deals with Charitable love, Altruistic acts, Selfless devotion.
+
+</p>
+<p><span style="font-weight: bold;"> Philautia (Self-Love):</span>
+Philautia is self-love, characterized by a positive and accepting attitude towards oneself.it deals with Self-care, Self-acceptance, Personal growth.
+
+</p>
+
+</article>
+ </div>
+		<div class="three"> <aside><h> LOVE DIARIES </h> <h1 class="heads"> Diary Highlights: Popular Reads </h1>
+		<div style="margin-bottom: 20px;"><a href="/post1"><img src="images/des27.jpg" alt="love" width="90%" height="300px"> Love Diaries: 10 Signs You are in a Bad Relationship </a> </div>
+		<div style="margin-bottom: 20px;"><a href="/post2"><img src="images/des29.webp" alt="love" width="90%" height="300px"> <br> Love Diaries: The Art of Writing Love Letters </a> </div> 
+		<div style="margin-bottom: 20px;"><a href="/post3"><img src="images/des30.jpg" alt="love" width="90%" height="300px"> <br> Love Diaries: Our Favourite Love Quote </a> </div></aside></div>
+		<div class="four"> <article><img src="images/des25.jpeg" alt="love" width="100%" height="300px"> <h> Love Advice on the Blog </h>
+	
+		<p>Communicate openly, Share your thoughts, feelings, and desires with your partner to build trust and understanding.<br>
+			Respect boundaries, Recognize and respect each other's individuality, needs, and limits. <br>Practice empathy, Put yourself in your partner's shoes and try to understand their perspective.<br>Show appreciation*: Express gratitude and acknowledge the positive contributions your partner makes to your life.<br>Foster intimacy*: Prioritize quality time together, engage in meaningful conversations, and maintain physical affection.
+</p> </article></div>
+		<div class="five"><article><img src="images/des32.jpg" alt="love" width="100%" height="300px"> <h>True Love Signs</h> <p>.Unconditional Acceptance <br> .Deep Emotinal connection <br> .Mutual Respect and Trust <br> .Selflessness and Sacrifice <br> .Acceptance of flaws <br>.Long-term Commitment <br> .Emotional Intimacy <br> .Shared Values and goals<br>.Unwavering support <br>.Forever feeling </p> </article> </div>
+		
+		<div class="eight"><aside><div class="me-container"><hr class="left-line"><span class="me-text">ABOUT ME</span> <hr class="right-line"> </div><img src="images/mee.jpg" alt="author image" id="imaging1"><p style="padding: 30px;">Umeh Ifeoma jennifer is a Theatre and film studies graduate from a prestigious school that resides in the east side of Nigeria who loves to pen heartfelt reflections about love, emotions and the human experience. </p> <div class="me-container"><hr class="left-line"><span class="me-text">FOLLOW ME ON</span> <hr class="right-line"> </div> <div class="imagery"> <a href="fb://"><img src="images/face.jpg" alt="socialmedia icon" style="width: 30px; height: 30px; border-radius: 50%;"></a> <a href="twitter://"><img src="images/x.jpg" alt="socialmedia icon" style="width: 30px; height: 30px; border-radius: 50%;"></a> <a href="instagram://"><img src="images/instagram.jpg" alt="socialmedia icon" style="width: 30px; height: 30px; border-radius: 50%;"></a></div> </aside></div>
+		
+		<div class="six"><h1 style="font-size: 30px; font-weight: normal;">Leave a Comment </h1>
+			<form class="comment-form">
+			<label for="name">Name:</label>
+			<input type="text" id="name" name="name"><br><br>
+			<label for="Comment">Comment:</label> 
+			<textarea id="Comment" name="comment"></textarea> <br> <br>
+			<input type="submit" value="Submit">
+		</form> </div>
+
+		</div>
+	
+</section>
+<section id="connect">
+	<div class="content">
+	 <div class="footer">
+	 	<div class="col-1">
+	 		<h2>QUICK LINKS</h2>
+	 		<a href="#home">Home</a>
+		<a href="#diaryentries">Diary Entries</a>
+		<a href="#connect">Connect</a> <br>
+		<p>&copy;2025[Umeh Ifeoma/Love Diaries]. All right Reserved</p>
+
+	 	</div>
+	 	<div class="col-2">
+	 		<h2>NEWSLETTER</h2>
+	 		<form>
+	 			<input type="email" placeholder="Your Email Address" required> <br>
+	 			<button type="submit">SUBSCRIBE NOW</button>
+	 		</form>
+	 	</div>
+	 	<div class="col-3"> <h2> CONNECT WITH US </h2>
+	 		<p>Tel:08100000010 <br> ifeomaring490@gmail.com <br> Absolute Nowhere Abuja Nigeria</p> <br>
+	 		<div class="imaging"> <a href="fb://"><img src="images/face.jpg" alt="socialmedia icon" style="width: 30px; height: 30px; border-radius: 50%;"></a> <a href="twitter://"><img src="images/x.jpg" alt="socialmedia icon" style="width: 30px; height: 30px; border-radius: 50%;"></a> <a href="instagram://"><img src="images/instagram.jpg" alt="socialmedia icon" style="width: 30px; height: 30px; border-radius: 50%;"></a></div>
+
+	 	</div>
+	 </div>
+
+</div>
+</section>
+	
+
+</body>
+</html>
